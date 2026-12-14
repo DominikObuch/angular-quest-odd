@@ -28,8 +28,8 @@ nvm use
 1. Clone the repository and switch to the active sprint branch:
 
 ```bash
-git clone git@github.com:DominikObuch/angular-quest.git
-cd angular-quest
+git clone git@github.com:DominikObuch/angular-quest-odd.git
+cd angular-quest-odd
 git checkout sprint-1
 ```
 
