@@ -1,0 +1,47 @@
+// =============================================================================
+// Responsive Breakpoints (aligned with target viewports: 375 / 768 / 1440)
+// =============================================================================
+
+@use 'sass:map';
+
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-laptop: 1024px;
+$bp-desktop: 1440px;
+
+$breakpoints: (
+  'mobile': $bp-mobile,
+  'tablet': $bp-tablet,
+  'laptop': $bp-laptop,
+  'desktop': $bp-desktop,
+);
+
+@mixin respond-to($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$breakpoint}`. Expected one of: #{map.keys($breakpoints)}.";
+  }
+}
+
+@mixin tablet {
+  @include respond-to('tablet') {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @include respond-to('laptop') {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @include respond-to('desktop') {
+    @content;
+  }
+}

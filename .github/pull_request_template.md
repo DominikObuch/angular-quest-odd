@@ -26,8 +26,8 @@
 <!-- Attach screenshots for UI/layout changes (375px, 768px, 1440px). Write "N/A" for non-UI changes. -->
 
 | Mobile (`375px`) | Tablet (`768px`) | Desktop (`1440px`) |
-| --- | --- | --- |
-| N/A | N/A | N/A |
+| ---------------- | ---------------- | ------------------ |
+| N/A              | N/A              | N/A                |
 
 ## Verification Checklist
 
