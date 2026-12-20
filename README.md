@@ -49,12 +49,12 @@ Open `http://localhost:4200/` in your browser. The application reloads automatic
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Starts the local Angular development server on `http://localhost:4200/` |
-| `npm run build` | Compiles the application into `dist/` |
-| `npm run watch` | Builds the application in development watch mode |
-| `npm test` | Runs unit tests via Vitest |
+| Command         | Description                                                             |
+| --------------- | ----------------------------------------------------------------------- |
+| `npm start`     | Starts the local Angular development server on `http://localhost:4200/` |
+| `npm run build` | Compiles the application into `dist/`                                   |
+| `npm run watch` | Builds the application in development watch mode                        |
+| `npm test`      | Runs unit tests via Vitest                                              |
 
 ## Git Workflow
 
