@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TeamMember } from '../../../core/models/TeamMember';
+import { TeamMember } from '../../../core/models/team-member.model';
 
 @Component({
   imports: [],
