@@ -1,0 +1,43 @@
+@use 'styles/breakpoints' as bp;
+
+:host {
+  position: sticky;
+  top: var(--header-height);
+  display: block;
+  flex-shrink: 0;
+  width: var(--sidebar-rail-width);
+  height: calc(100dvh - var(--header-height));
+  max-height: 100%;
+
+  @include bp.desktop {
+    width: var(--sidebar-width);
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--color-bg-sidebar);
+  border-right: 1px solid var(--color-border-subtle);
+
+  &__nav {
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-2);
+    overflow-y: auto;
+
+    @include bp.desktop {
+      padding: var(--space-4);
+    }
+  }
+
+  &__card {
+    display: none;
+
+    @include bp.desktop {
+      display: block;
+      padding: var(--space-4);
+    }
+  }
+}
