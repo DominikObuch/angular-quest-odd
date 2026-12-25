@@ -17,6 +17,11 @@
   --color-primary-active: #3d5be6;
   --color-primary-subtle: rgb(79 110 247 / 16%);
   --color-on-primary: #ffffff;
+  // Solid fills and accent text that keep WCAG AA contrast (4.5:1)
+  --color-primary-solid: #4966ee;
+  --color-primary-solid-hover: #3d5be6;
+  --color-primary-solid-active: #3350d4;
+  --color-primary-text: #8b9fff;
 
   // --- Background & Surface Colors ---
   --color-bg-app: #080d1a;
@@ -44,7 +49,10 @@
   --color-success: #10b981;
   --color-success-hover: #059669;
   --color-success-subtle: rgb(16 185 129 / 14%);
-  --color-on-success: #ffffff;
+  --color-on-success: #0f172a;
+  --color-success-solid: #10b981;
+  --color-success-solid-hover: #34d399;
+  --color-success-solid-active: #059669;
 
   --color-warning: #f59e0b;
   --color-warning-hover: #d97706;
@@ -55,6 +63,7 @@
   --color-danger-hover: #dc2626;
   --color-danger-subtle: rgb(239 68 68 / 14%);
   --color-on-danger: #ffffff;
+  --color-danger-text: #f87171;
 
   --color-info: #3b82f6;
   --color-info-hover: #2563eb;
@@ -116,7 +125,9 @@
 
   // --- Layout Dimensions ---
   --sidebar-width: 16rem; // 256px
+  --sidebar-rail-width: 4rem; // 64px
   --header-height: 4rem; // 64px
+  --search-max-width: 30rem; // 480px
   --content-max-width: 90rem; // 1440px
 
   // --- Z-Index Layers ---
@@ -141,6 +152,10 @@
   --color-primary-active: #2f44ad;
   --color-primary-subtle: rgb(59 91 219 / 12%);
   --color-on-primary: #ffffff;
+  --color-primary-solid: #3b5bdb;
+  --color-primary-solid-hover: #364fc7;
+  --color-primary-solid-active: #2f44ad;
+  --color-primary-text: #364fc7;
 
   --color-bg-app: #f1f5f9;
   --color-bg-sidebar: #ffffff;
@@ -164,6 +179,10 @@
   --color-success: #059669;
   --color-success-hover: #047857;
   --color-success-subtle: rgb(5 150 105 / 12%);
+  --color-on-success: #ffffff;
+  --color-success-solid: #047857;
+  --color-success-solid-hover: #065f46;
+  --color-success-solid-active: #064e3b;
 
   --color-warning: #d97706;
   --color-warning-hover: #b45309;
@@ -173,6 +192,7 @@
   --color-danger: #dc2626;
   --color-danger-hover: #b91c1c;
   --color-danger-subtle: rgb(220 38 38 / 12%);
+  --color-danger-text: #b91c1c;
 
   --color-info: #2563eb;
   --color-info-hover: #1d4ed8;

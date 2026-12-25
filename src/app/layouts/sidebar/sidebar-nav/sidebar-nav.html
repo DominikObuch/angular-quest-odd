@@ -1,0 +1,14 @@
+<nav aria-label="Primary navigation">
+  <ul class="sidebarNav">
+    @for (item of items(); track item.id) {
+      <li>
+        <app-sidebar-nav-item
+          [item]="item"
+          [active]="item.id === activeItem()"
+          [activeChildId]="activeItem()"
+          (itemSelected)="activeItemChange.emit($event)"
+        />
+      </li>
+    }
+  </ul>
+</nav>
