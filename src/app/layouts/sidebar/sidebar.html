@@ -1,0 +1,9 @@
+<aside class="sidebar">
+  <app-sidebar-nav
+    class="sidebar__nav"
+    [items]="navItems"
+    [activeItem]="activeNavItem()"
+    (activeItemChange)="activeNavItem.set($event)"
+  />
+  <app-sidebar-motivational-card class="sidebar__card" />
+</aside>
