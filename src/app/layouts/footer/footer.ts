@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TeamMember } from '../../../core/models/team-member.model';
+import { TeamMember } from '../../core/models/team-member.model';
 
 @Component({
   imports: [],
@@ -14,7 +14,7 @@ export class Footer {
     { name: 'Kiryl', githubUrl: 'https://github.com/Tserpilouski' },
     { name: 'Dominik', githubUrl: 'https://github.com/DominikObuch' },
   ];
-  public year = 2026;
+  public year = new Date().getFullYear();
   public courseUrl = 'https://rs.school/courses/angular';
-  public courseName = 'Angular 2026';
+  public courseName = `Angular ${this.year}`;
 }

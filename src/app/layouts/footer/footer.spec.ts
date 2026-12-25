@@ -18,4 +18,9 @@ describe('Footer', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render a link for each of the two team members', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('.teamMemberLink').length).toBe(2);
+  });
 });
