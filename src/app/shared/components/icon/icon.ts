@@ -1,6 +1,16 @@
 import { Component, computed, input } from '@angular/core';
 
-export type IconName = 'search';
+export type IconName =
+  | 'admin'
+  | 'chevron-right'
+  | 'community'
+  | 'dashboard'
+  | 'practice'
+  | 'profile'
+  | 'quizzes'
+  | 'search'
+  | 'tasks'
+  | 'topics';
 
 @Component({
   selector: 'app-icon',
