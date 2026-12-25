@@ -1,0 +1,102 @@
+@use 'styles/breakpoints' as bp;
+@use 'styles/mixins';
+
+:host {
+  display: block;
+}
+
+.sidebarNavItem,
+.sidebarNavSubitem {
+  @include mixins.focus-ring;
+
+  width: 100%;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-surface-hover);
+  }
+
+  &--active,
+  &--active:hover {
+    color: var(--color-primary-text);
+    background-color: var(--color-primary-subtle);
+  }
+}
+
+.sidebarNavItem {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-12);
+  padding: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  @include bp.desktop {
+    justify-content: flex-start;
+    min-height: var(--space-10);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  &--hasActiveChild {
+    color: var(--color-primary-text);
+  }
+
+  &__label {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+
+    // The rail shows icons only, the label stays available to screen readers
+    @media (width < #{bp.$bp-desktop}) {
+      @include mixins.visually-hidden;
+    }
+  }
+
+  &__arrow {
+    display: none;
+    width: var(--space-4);
+    height: var(--space-4);
+    transition: transform var(--transition-fast);
+
+    @include bp.desktop {
+      display: inline-block;
+    }
+
+    &--expanded {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.sidebarNavSubitems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+
+  @include bp.desktop {
+    padding-left: var(--space-8);
+  }
+}
+
+.sidebarNavSubitem {
+  padding: var(--space-2) var(--space-1);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  @include bp.desktop {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-sm);
+    text-align: left;
+  }
+}
