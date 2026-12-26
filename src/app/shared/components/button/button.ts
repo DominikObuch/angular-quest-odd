@@ -21,6 +21,6 @@ export class Button {
 
   protected readonly isBlocked = computed(() => this.disabled() || this.loading());
   protected readonly buttonClasses = computed(
-    () => `button button--${this.variant()} button--${this.size()}`,
+    () => `angBtn angBtn--${this.variant()} angBtn--${this.size()}`,
   );
 }

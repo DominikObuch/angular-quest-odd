@@ -1,16 +1,16 @@
 <button
   [class]="buttonClasses()"
-  [class.button--fullWidth]="fullWidth()"
+  [class.angBtn--fullWidth]="fullWidth()"
   [attr.type]="type()"
   [disabled]="isBlocked()"
   [attr.aria-busy]="loading()"
   (click)="pressed.emit()"
 >
   @if (loading()) {
-    <span class="button__spinner" aria-hidden="true"></span>
+    <span class="angBtn__spinner" aria-hidden="true"></span>
   }
   <ng-content select="[button-leading]" />
-  <span class="button__label">
+  <span class="angBtn__label">
     <ng-content />
   </span>
   <ng-content select="[button-trailing]" />

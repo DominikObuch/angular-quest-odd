@@ -70,12 +70,12 @@ describe('Button', () => {
   });
 
   it('should render an enabled primary medium button by default', () => {
-    expect(getClasses(button)).toEqual(['button', 'button--primary', 'button--md'].sort());
+    expect(getClasses(button)).toEqual(['angBtn', 'angBtn--primary', 'angBtn--md'].sort());
     expect(button.getAttribute('type')).toBe('button');
     expect(button.disabled).toBe(false);
     expect(button.getAttribute('aria-busy')).toBe('false');
-    expect(button.querySelector('.button__spinner')).toBeNull();
-    expect(button.classList).not.toContain('button--fullWidth');
+    expect(button.querySelector('.angBtn__spinner')).toBeNull();
+    expect(button.classList).not.toContain('angBtn--fullWidth');
   });
 
   it.each<ButtonVariant>(['primary', 'secondary', 'success', 'danger', 'ghost'])(
@@ -83,14 +83,14 @@ describe('Button', () => {
     async (variant) => {
       fixture.componentRef.setInput('variant', variant);
       await fixture.whenStable();
-      expect(getClasses(button)).toEqual(['button', `button--${variant}`, 'button--md'].sort());
+      expect(getClasses(button)).toEqual(['angBtn', `angBtn--${variant}`, 'angBtn--md'].sort());
     },
   );
 
   it.each<ButtonSize>(['sm', 'md', 'lg'])('should apply only the %s size class', async (size) => {
     fixture.componentRef.setInput('size', size);
     await fixture.whenStable();
-    expect(getClasses(button)).toEqual(['button', 'button--primary', `button--${size}`].sort());
+    expect(getClasses(button)).toEqual(['angBtn', 'angBtn--primary', `angBtn--${size}`].sort());
   });
 
   it.each<ButtonType>(['button', 'submit', 'reset'])(
@@ -105,7 +105,7 @@ describe('Button', () => {
   it('should add the full width modifier', async () => {
     fixture.componentRef.setInput('fullWidth', true);
     await fixture.whenStable();
-    expect(button.classList).toContain('button--fullWidth');
+    expect(button.classList).toContain('angBtn--fullWidth');
   });
 
   it('should emit pressed once per click', () => {
@@ -128,7 +128,7 @@ describe('Button', () => {
     button.click();
     expect(button.disabled).toBe(true);
     expect(button.getAttribute('aria-busy')).toBe('true');
-    expect(button.querySelector('.button__spinner')?.getAttribute('aria-hidden')).toBe('true');
+    expect(button.querySelector('.angBtn__spinner')?.getAttribute('aria-hidden')).toBe('true');
     expect(pressedCount).toBe(0);
   });
 
@@ -138,7 +138,7 @@ describe('Button', () => {
     fixture.componentRef.setInput('loading', false);
     await fixture.whenStable();
     button.click();
-    expect(button.querySelector('.button__spinner')).toBeNull();
+    expect(button.querySelector('.angBtn__spinner')).toBeNull();
     expect(pressedCount).toBe(1);
   });
 
@@ -161,7 +161,7 @@ describe('Button', () => {
     await hostFixture.whenStable();
     expect(getButton(hostFixture).disabled).toBe(true);
     expect(
-      (hostFixture.nativeElement as HTMLElement).querySelector('.button--fullWidth'),
+      (hostFixture.nativeElement as HTMLElement).querySelector('.angBtn--fullWidth'),
     ).not.toBeNull();
   });
 
