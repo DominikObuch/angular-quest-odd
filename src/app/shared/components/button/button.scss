@@ -4,7 +4,7 @@
   display: contents;
 }
 
-.angBtn {
+.appButton {
   @include mixins.focus-ring;
 
   display: inline-flex;
@@ -134,18 +134,18 @@
     border: 2px solid currentcolor;
     border-top-color: transparent;
     border-radius: var(--radius-full);
-    animation: angBtn-spin 800ms linear infinite;
+    animation: appButton-spin 800ms linear infinite;
   }
 }
 
-@keyframes angBtn-spin {
+@keyframes appButton-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .angBtn__spinner {
+  .appButton__spinner {
     animation-duration: 3s;
   }
 }
