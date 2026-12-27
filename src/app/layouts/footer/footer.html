@@ -1,0 +1,23 @@
+<footer class="appFooter">
+  <p>
+    {{ teamName }} ·
+    <a class="footerLink" [href]="teamGitHubUrl" target="_blank"> Repository </a>
+  </p>
+
+  <ul class="teamMembers">
+    @for (member of teamMembers; track member.name) {
+      <li>
+        <a class="footerLink teamMemberLink" [href]="member.githubUrl" target="_blank">
+          {{ member.name }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <p>{{ year }}</p>
+  <p>
+    <a class="footerLink" [href]="courseUrl" target="_blank">
+      {{ courseName }}
+    </a>
+  </p>
+</footer>
