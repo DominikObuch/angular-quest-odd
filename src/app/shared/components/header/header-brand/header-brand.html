@@ -1,0 +1,9 @@
+<div class="headerBrand">
+  <img class="headerBrand__logo" [src]="logoUrl()" alt="" />
+  <div class="headerBrand__text">
+    <span class="headerBrand__name">{{ name() }}</span>
+    @if (tagline()) {
+      <span class="headerBrand__tagline">{{ tagline() }}</span>
+    }
+  </div>
+</div>

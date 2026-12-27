@@ -2,9 +2,11 @@ import { Component, computed, input } from '@angular/core';
 
 export type IconName =
   | 'admin'
+  | 'chevron-down'
   | 'chevron-right'
   | 'community'
   | 'dashboard'
+  | 'moon'
   | 'practice'
   | 'profile'
   | 'quizzes'
