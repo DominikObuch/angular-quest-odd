@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { UiKit } from './features/ui-kit/ui-kit';
+import { AppLayout } from './layouts/app-layout/app-layout';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [AppLayout, UiKit],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('angular-quest');
-}
+export class App {}
