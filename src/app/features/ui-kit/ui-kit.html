@@ -1,0 +1,94 @@
+<div class="uiKit">
+  <header class="uiKit__intro">
+    <h1 class="uiKit__title">UI Kit</h1>
+    <p class="uiKit__text">
+      All Sprint 1 components in one place. The header, sidebar and footer around this page are the
+      live components: resize the window to see their responsive states.
+    </p>
+  </header>
+
+  <section class="uiKit__section" aria-labelledby="uiKitCourses">
+    <h2 class="uiKit__heading" id="uiKitCourses">Continue learning</h2>
+    <ul class="uiKit__grid">
+      @for (course of courses; track course.id) {
+        <li class="uiKit__card">
+          <h3 class="uiKit__subheading">{{ course.title }}</h3>
+          <p class="uiKit__text">{{ course.description }}</p>
+          <p class="uiKit__meta">{{ course.meta }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="uiKit__section" aria-labelledby="uiKitTasks">
+    <h2 class="uiKit__heading" id="uiKitTasks">Community tasks</h2>
+    <ul class="uiKit__grid">
+      @for (task of communityTasks; track task.id) {
+        <li class="uiKit__card">
+          <h3 class="uiKit__subheading">{{ task.title }}</h3>
+          <p class="uiKit__text">{{ task.description }}</p>
+          <p class="uiKit__meta">{{ task.meta }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="uiKit__section" aria-labelledby="uiKitButtons">
+    <h2 class="uiKit__heading" id="uiKitButtons">Buttons</h2>
+    <h3 class="uiKit__subheading">Variants</h3>
+    <div class="uiKit__row">
+      @for (variant of variants; track variant) {
+        <app-button [variant]="variant" (pressed)="countPress()">{{ variant }}</app-button>
+      }
+    </div>
+    <p class="uiKit__meta" aria-live="polite">Pressed: {{ pressedCount() }}</p>
+    <h3 class="uiKit__subheading">Sizes</h3>
+    <div class="uiKit__row">
+      @for (size of sizes; track size) {
+        <app-button [size]="size" (pressed)="countPress()">Size {{ size }}</app-button>
+      }
+    </div>
+    <h3 class="uiKit__subheading">States</h3>
+    <div class="uiKit__row">
+      <app-button disabled>Disabled</app-button>
+      <app-button loading>Loading</app-button>
+    </div>
+  </section>
+
+  <section class="uiKit__section" aria-labelledby="uiKitHeader">
+    <h2 class="uiKit__heading" id="uiKitHeader">Header parts</h2>
+    <h3 class="uiKit__subheading">Brand with a tagline</h3>
+    <app-header-brand tagline="Learning platform" />
+    <h3 class="uiKit__subheading">Search with a query</h3>
+    <div class="uiKit__row">
+      <app-header-search query="signals" />
+    </div>
+    <h3 class="uiKit__subheading">User profile</h3>
+    <div class="uiKit__row">
+      <app-header-user-profile [user]="user" />
+    </div>
+  </section>
+
+  <section class="uiKit__section" aria-labelledby="uiKitSidebar">
+    <h2 class="uiKit__heading" id="uiKitSidebar">Sidebar parts</h2>
+    <div class="uiKit__grid">
+      <div class="uiKit__card">
+        <h3 class="uiKit__subheading">Navigation item</h3>
+        <app-sidebar-nav-item [item]="navItem" />
+      </div>
+      <div class="uiKit__card">
+        <h3 class="uiKit__subheading">Nested navigation</h3>
+        <app-sidebar-nav-item
+          [item]="nestedNavItem"
+          [activeChildId]="activeChildId()"
+          (itemSelected)="activeChildId.set($event)"
+        />
+      </div>
+      <app-sidebar-motivational-card
+        title="Signals quiz"
+        text="Three questions left to earn the badge."
+        buttonLabel="Resume quiz"
+      />
+    </div>
+  </section>
+</div>
