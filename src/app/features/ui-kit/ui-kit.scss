@@ -1,0 +1,75 @@
+@use 'styles/breakpoints' as bp;
+@use 'styles/mixins';
+
+:host {
+  display: block;
+}
+
+.uiKit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+
+  &__intro,
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__title {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-tight);
+  }
+
+  &__heading {
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-tight);
+  }
+
+  &__subheading {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__text {
+    color: var(--color-text-secondary);
+  }
+
+  &__meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--space-4);
+
+    @include bp.tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include bp.laptop {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__card {
+    @include mixins.card-surface;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+}
