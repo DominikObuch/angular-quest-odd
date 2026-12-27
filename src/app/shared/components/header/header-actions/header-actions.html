@@ -1,0 +1,10 @@
+<div class="headerActions">
+  <button
+    class="headerActions__button"
+    type="button"
+    [attr.aria-label]="themeLabel()"
+    (click)="themeToggle.emit()"
+  >
+    <app-icon name="moon" />
+  </button>
+</div>
