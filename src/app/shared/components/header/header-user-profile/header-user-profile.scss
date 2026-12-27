@@ -1,0 +1,84 @@
+@use 'styles/breakpoints' as bp;
+@use 'styles/mixins';
+
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.headerUserProfile {
+  @include mixins.focus-ring;
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1);
+  color: var(--color-text-secondary);
+  text-align: left;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-surface-hover);
+  }
+
+  &:active {
+    color: var(--color-text-primary);
+    background-color: var(--color-primary-subtle);
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    width: var(--space-8);
+    height: var(--space-8);
+    object-fit: cover;
+    border-radius: var(--radius-full);
+
+    &--initials {
+      @include mixins.flex-center;
+
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-on-primary);
+      background-color: var(--color-primary-solid);
+    }
+  }
+
+  // Only the avatar and chevron fit next to the brand on mobile
+  &__text {
+    display: none;
+    flex-direction: column;
+    min-width: 0;
+    max-width: var(--profile-text-max-width);
+    line-height: var(--line-height-tight);
+
+    @include bp.tablet {
+      display: flex;
+    }
+  }
+
+  &__name {
+    @include mixins.truncate;
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+  }
+
+  &__role {
+    @include mixins.truncate;
+
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+
+  &__chevron {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+}
