@@ -2,6 +2,7 @@
 
 **Angular Quest** is an interactive Angular learning platform built as a team project for the **RS School Angular 2026 Q4** course (**ODD Developers**). Students can study core Angular topics, take quizzes, solve practice tasks, track their learning progress, and publish community coding challenges.
 
+- **Live Demo (GitHub Pages):** [dominikobuch.github.io/angular-quest-odd](https://dominikobuch.github.io/angular-quest-odd/)
 - **Task Board (Linear):** [angular-quest-odd-developers](https://linear.app/angular-quest-odd-developers)
 
 ## Tech Stack
@@ -10,7 +11,9 @@
 - **Language:** TypeScript (strict mode)
 - **Reactive Programming:** RxJS
 - **Unit Testing:** Vitest
+- **Linting:** ESLint with `angular-eslint`
 - **Formatting:** Prettier
+- **Git Hooks:** Husky with lint-staged
 
 ## Prerequisites
 
@@ -57,6 +60,10 @@ Open `http://localhost:4200/` in your browser. The application reloads automatic
 | `npm test`              | Runs unit tests via Vitest                                              |
 | `npm run test:ci`       | Runs unit tests once, without watch mode                                |
 | `npm run test:coverage` | Runs unit tests once and enforces at least 80% coverage per file        |
+| `npm run lint`          | Runs ESLint on TypeScript files and Angular templates                   |
+| `npm run lint:fix`      | Runs ESLint and fixes the issues it can                                 |
+| `npm run format`        | Formats all files with Prettier                                         |
+| `npm run format:check`  | Checks formatting without changing files                                |
 
 ## Git Workflow
 
