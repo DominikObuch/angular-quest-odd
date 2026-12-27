@@ -1,0 +1,8 @@
+<header class="appHeader">
+  <app-header-brand />
+  <app-header-search class="appHeader__search" />
+  <div class="appHeader__utilities">
+    <app-header-actions [darkTheme]="darkTheme()" (themeToggle)="themeToggle.emit()" />
+    <app-header-user-profile [user]="user()" (profileMenuToggle)="profileMenuToggle.emit()" />
+  </div>
+</header>
