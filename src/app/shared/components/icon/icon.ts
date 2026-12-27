@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
-export type IconName = 'moon' | 'search';
+export type IconName = 'chevron-down' | 'moon' | 'search';
 
 @Component({
   selector: 'app-icon',
