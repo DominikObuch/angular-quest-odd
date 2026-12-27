@@ -1,0 +1,21 @@
+<button
+  class="headerUserProfile"
+  type="button"
+  [attr.aria-label]="'Open profile menu for ' + user().displayName"
+  (click)="profileMenuToggle.emit()"
+>
+  @if (avatarUrl(); as url) {
+    <img class="headerUserProfile__avatar" [src]="url" alt="" (error)="showInitials()" />
+  } @else {
+    <span class="headerUserProfile__avatar headerUserProfile__avatar--initials">
+      {{ initials() }}
+    </span>
+  }
+
+  <span class="headerUserProfile__text">
+    <span class="headerUserProfile__name">{{ user().displayName }}</span>
+    <span class="headerUserProfile__role">{{ user().role }}</span>
+  </span>
+
+  <app-icon class="headerUserProfile__chevron" name="chevron-down" />
+</button>
