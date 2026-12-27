@@ -1,0 +1,10 @@
+<div class="appLayout">
+  <app-header class="appLayout__header" [darkTheme]="darkTheme()" (themeToggle)="toggleTheme()" />
+  <div class="appLayout__body">
+    <app-sidebar class="appLayout__sidebar" />
+    <main class="appLayout__content">
+      <ng-content />
+    </main>
+  </div>
+  <app-footer />
+</div>
